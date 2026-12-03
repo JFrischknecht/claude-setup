@@ -28,12 +28,13 @@ claude plugin install mattpocock-skills@claude-plugins-official
 
 ## For every new project
 
-### Add `CLAUDE.md` and the coding standards
+### Add `CLAUDE.md`, the coding standards, and `.claude/`
 
-Copy these two files into the root of the project:
+Copy these into the root of the project:
 
 - `CLAUDE.md`: a template for the project description, repository layout, and any project conventions that override the standards.
 - `CODING_STANDARDS.md`: the R coding standards, loaded automatically through the `@CODING_STANDARDS.md` reference in `CLAUDE.md`.
+- `.claude/`: the project settings with the hard rules, which Claude Code enforces regardless of what Claude decides. Currently it makes Claude ask before every web fetch or web search.
 
 `CODING_STANDARDS.md` is also what Matt Pocock's `/code-review` skill checks code against: its Standards review always includes a file with exactly this name. Keep the file name as it is so the review finds it. Every Standards finding cites the rule it breaks, so rules that can be checked against a diff produce the most useful reviews. See [The /code-review Skill](https://www.aihero.dev/skills-code-review) for how the review works.
 

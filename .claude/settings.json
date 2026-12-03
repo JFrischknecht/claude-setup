@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "ask": [
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}
