@@ -1,0 +1,78 @@
+linters: linters_with_defaults(
+        # "Section N" comments refer to the numbered sections of
+        # CODING_STANDARDS.md, the source of every rule configured here
+        # Section 2, Layout
+        line_length_linter(80L),
+        indentation_linter(
+            indent = 4L,
+            hanging_indent_style = "tidy",
+            assignment_as_infix = TRUE
+        ),
+        # Section 2, Naming
+        # UpperCamelCase is for S7 classes only; review enforces that
+        object_name_linter(styles = c("snake_case", "CamelCase")),
+        object_overwrite_linter(),
+        # Section 2, Pipes
+        pipe_consistency_linter(pipe = "|>"),
+        # Section 2, Returns
+        return_linter(return_style = "explicit"),
+        # Section 1, Project setup
+        absolute_path_linter(),
+        library_call_linter(),
+        # Section 3, Strings
+        fixed_regex_linter(),
+        # Functions the standards forbid or replace; replaces lintr's
+        # default list, which also flags library() and structure()
+        undesirable_function_linter(
+            fun = c(
+                # Section 1
+                setwd = "build paths with here::here()",
+                # Section 2, Pitfalls
+                ifelse = "use dplyr::if_else() or dplyr::case_when()",
+                # Section 3, Reshaping
+                gather = "use tidyr::pivot_longer()",
+                spread = "use tidyr::pivot_wider()",
+                separate = "use tidyr::separate_wider_*()",
+                extract = "use tidyr::separate_wider_regex()",
+                # Section 3, Strings
+                grepl = "use stringr::str_detect()",
+                gsub = "use stringr::str_replace_all()",
+                sub = "use stringr::str_replace()",
+                regmatches = "use stringr::str_extract()",
+                substr = "use stringr::str_sub()",
+                nchar = "use stringr::str_length()",
+                strsplit = "use stringr::str_split()",
+                tolower = "use stringr::str_to_lower()",
+                toupper = "use stringr::str_to_upper()",
+                paste0 = "use stringr::str_c() or stringr::str_glue()",
+                sprintf = "use stringr::str_glue()",
+                # Section 3, Base R -> tidyverse
+                subset = "use dplyr::filter()",
+                aggregate = "use dplyr::summarise(.by = )",
+                # Section 4, Forbidden
+                parse = "use rlang::sym(), .data[[ ]] or injection",
+                get = "use .data[[ ]], a named list or an environment",
+                assign = "use a named list or an environment",
+                # Section 5, Iteration
+                sapply = "use purrr::map_*()",
+                lapply = "use purrr::map()",
+                vapply = "use purrr::map_*()",
+                map_dfr = "use purrr::map() |> purrr::list_rbind()",
+                map_dfc = "use purrr::map() |> purrr::list_cbind()",
+                map2_dfr = "use purrr::map2() |> purrr::list_rbind()",
+                pmap_dfr = "use purrr::pmap() |> purrr::list_rbind()",
+                imap_dfr = "use purrr::imap() |> purrr::list_rbind()",
+                # Section 6, Messages
+                stop = "use cli::cli_abort()",
+                warning = "use cli::cli_warn()",
+                message = "use cli::cli_inform()",
+                try = "use tryCatch() with a specific condition class",
+                # Section 7, Type stability
+                vec_assert = "use rlang::is_*() or vctrs::vec_check_size()",
+                vec_is = "use rlang::is_*() or vctrs::vec_check_size()"
+            ),
+            symbol_is_undesirable = FALSE
+        )
+    )
+encoding: "UTF-8"
+exclusions: list("renv", "packrat") # see ?lintr::exclude

@@ -2,7 +2,7 @@
 
 Generic standards for R code (analysis projects and packages). Targets R >= 4.3,
 dplyr >= 1.1, tidyr >= 1.3, purrr >= 1.0 (`in_parallel()`: >= 1.1),
-vctrs >= 0.6.
+vctrs >= 0.6, lintr >= 3.2.
 
 **Precedence:** project-specific conventions (e.g. in the repo's `CLAUDE.md`)
 override this file where they differ. When editing existing code, consistency
@@ -13,6 +13,16 @@ to code you are rewriting anyway.
 code differs, a **Package:** note directly after the rule states the exception.
 
 Most rules are phrased so that a reviewer can check them against a diff.
+
+**Linting:** the `.lintr` file in the project root encodes every rule here
+that a linter can check, and is the authoritative definition of those rules.
+Lint with the lintr package before committing: `lintr::lint_dir()` (analysis)
+or `lintr::lint_package()` (package); new and changed code produces no lints.
+Silence a lint only on the offending line with `# nolint: <linter_name>.` and
+a comment saying why. Change the rules in `.lintr` and this file together.
+**Package:** if stringr or purrr is not a dependency, remove the base string
+or `lapply()`/`vapply()` entries from `undesirable_function_linter()` in the
+package's `.lintr`.
 
 ---
 
@@ -33,7 +43,8 @@ Most rules are phrased so that a reviewer can check them against a diff.
 
 - Use `snake_case` for all objects and functions. Avoid `camelCase`,
   `PascalCase` and dots in names (`calculate.mean`); dots are reserved for S3
-  methods (`print.my_class`).
+  methods (`print.my_class`). Exception: S7 classes use `UpperCamelCase`
+  (`Range`, see section 7).
 - Variables are nouns (`user_data`, `day_one`); functions are verbs
   (`calculate_mean`, `fit_model`).
 - In functions that take `...`, prefix all other named arguments with `.`
@@ -382,6 +393,8 @@ check_numeric <- function(
 
 ### S7
 
+- Name classes in `UpperCamelCase` (`Range`, `BankAccount`), the S7
+  convention; everything else stays `snake_case`.
 - Define properties with types (`class_double`, ...) and a `validator` that
   returns a string describing the problem, or `NULL`.
 - Access properties with `@`, never via `attr()`.
@@ -421,7 +434,7 @@ new_percent <- function(x = double()) {
     return(new_vctr(x, class = "pkg_percent"))
 }
 percent <- function(x = double()) new_percent(vec_cast(x, double()))
-format.pkg_percent <- function(x, ...) paste0(vec_data(x) * 100, "%")
+format.pkg_percent <- function(x, ...) stringr::str_c(vec_data(x) * 100, "%")
 
 vec_ptype2.pkg_percent.pkg_percent <- function(x, y, ...) new_percent()
 vec_ptype2.pkg_percent.double <- function(x, y, ...) double()
