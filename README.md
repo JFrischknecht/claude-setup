@@ -16,10 +16,38 @@ At the Claude Code prompt, run this command to configure a persistent status lin
 
 Matt Pocock's skills are my preferred skill set for Agent Engineering.
 
-Run these commands in your terminal, not at the Claude Code prompt:
+Install them from Matt Pocock's own marketplace, not from Anthropic's (`claude-plugins-official`). Anthropic's marketplace pins a fixed commit of the same repository, so its version lags behind.
+
+1. Run these commands in your terminal, not at the Claude Code prompt:
+
+   ```bash
+   claude plugin marketplace add https://github.com/mattpocock/skills.git
+   claude plugin install mattpocock-skills@mattpocock
+   ```
+
+2. Turn on auto-update, which is off by default for third-party marketplaces. At the Claude Code prompt, run `/plugin`, then select **Marketplaces** → **mattpocock** → **Enable auto-update**.
+
+3. Restart Claude Code.
+
+4. In your terminal, check that the plugin is listed exactly once, as `mattpocock-skills@mattpocock`:
+
+   ```bash
+   claude plugin list
+   ```
+
+If the copy from Anthropic's marketplace is listed as well, remove it, otherwise the plugin is installed twice:
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin uninstall mattpocock-skills@claude-plugins-official
+```
+
+#### Update the skills by hand
+
+Auto-update normally takes care of this. To get the latest version right away, run these commands in your terminal, then restart Claude Code:
+
+```bash
+claude plugin marketplace update mattpocock
+claude plugin update mattpocock-skills@mattpocock
 ```
 
 ### Install my preferred dictation tool
@@ -50,7 +78,7 @@ Fill in CLAUDE.md with me: look at the repo, then ask me what you can't find out
 From the project, run this command at the Claude Code prompt. It will configure project workflows such as issue tracking and triage labels:
 
 ```text
-/setup-matt-pocock-skill
+/setup-matt-pocock-skills
 ```
 
 ## Learn more about Matt Pocock's skills
